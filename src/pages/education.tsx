@@ -3,6 +3,7 @@ import Divide67 from "../components/Divide67"
 import Image from "../components/Image"
 import Link from "../components/Link"
 import BB from "../components/BB"
+import { usePageActive } from "../navigation"
 
 // Resources
 import me_in_university_big from '../resources/images/tud.jpg'
@@ -11,6 +12,8 @@ import me_in_university from '../resources/images/tud_sm.jpg'
 
 function Education()
 {
+	const active = usePageActive()
+
 	return (
 		<div>
 			<p>
@@ -84,6 +87,26 @@ function Education()
 			</p>
 
 			<Image link={me_in_university} link_big={me_in_university_big}/>
+
+			{active && (
+				<div style={{display: "grid", gap: "22px", marginTop: "22px"}}>
+					{[
+						{ id: "sVzT--tWT2g", title: "Delft University of Technology: admission and studying computer science — Part 1" },
+						{ id: "DEO8UmQGOiM", title: "Delft University of Technology: transfers, student life and careers — Part 2" },
+					].map(video => (
+						<iframe
+							key={video.id}
+							src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+							title={video.title}
+							loading="lazy"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							allowFullScreen
+							referrerPolicy="strict-origin-when-cross-origin"
+							style={{display: "block", border: "none", borderRadius: "8px", width: "100%", aspectRatio: "16 / 9"}}
+						/>
+					))}
+				</div>
+			)}
 		</div>
 	)
 }
