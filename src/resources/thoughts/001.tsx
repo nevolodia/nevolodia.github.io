@@ -22,13 +22,6 @@ const post: Post = {
                 <a href="https://arxiv.org/abs/2610.15106">Read the paper on arXiv!</a>
             </p>
 
-            <aside className="thought-notice">
-                <h2>We are helping students learn AI! Want to join?</h2>
-                <p>
-                    <a href="https://omi.lv/ai_education/?utm_source=ips2026-myposterweb">Learn more</a> — we are creating AI courses, camps and a community! Join us!
-                </p>
-            </aside>
-
             <ThoughtVideo src="/thoughts/001/main67.mp4" />
 
         {/* TODO
